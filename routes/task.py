@@ -7,8 +7,8 @@ from .middleware import auth
 @app.route("/tasks", methods=["GET"])
 @auth
 def get_all_tasks():
-    # data = request.get_json()
     # add pagination
+    # data = request.get_json()
 
     tasks = Task.query.all()
 
@@ -48,7 +48,7 @@ def get_task(id):
     }), 200
 
 
-@app.route("/task", methods=["POST"])
+@app.route("/tasks", methods=["POST"])
 @auth
 def create_task():
     data = request.get_json()

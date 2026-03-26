@@ -14,7 +14,7 @@ def register_user():
         return jsonify({"error": "username and password required"}), 400
 
     if User.query.filter_by(username=data["username"]).first():
-        return jsonify({"error": "User already exists"}), 409
+        return jsonify({"error": "User already exists"}), 400
 
     hashed_password = generate_password_hash(data["password"])
     app.logger.info(f"Hashed pwd:{hashed_password}")
@@ -41,13 +41,13 @@ def login_user():
 
     user = User.query.filter_by(username=data["username"]).first()
     if not user:
-        return jsonify({"error": "User doesnt exists"}), 404
+        return jsonify({"error": "User doesnt exists"}), 400
 
     input_hashed_password = generate_password_hash(data["password"])
     app.logger.info(f"Hashed pwd:{input_hashed_password}")
 
     if not check_password_hash(user.password, data["password"]):
-        return jsonify({"error": "access denied"}), 403
+        return jsonify({"error": "access denied"}), 400
     
     token = jwt.encode(
         {
