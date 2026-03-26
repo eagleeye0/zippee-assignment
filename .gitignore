@@ -1,0 +1,32 @@
+.python-version
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+# virtualenv
+venv/
+ENV/
+env/
+.venv/
+# Pip
+pip-log.txt
+pip-delete-this-directory.txt
+# Unit test and coverage
+.tox/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.cache/
+.pytest_cache/
+# Flask specific
+instance/
+.webassets-cache
+# Editors and IDEs
+.idea/  # JetBrains IDEs (optional, see JetBrains template)
+.vscode/settings.json # VS Code specific workspace file (optional)
+# OS generated files
+.DS_Store
+# dotenv
+.env
